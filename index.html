@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Oscar Alidjinou, élève ingénieur en cybersécurité</title>
+<meta name="description" content="Portfolio d'Oscar Alidjinou, élève ingénieur en Sécurité IT et Confiance Numérique à l'ENSA Agadir. SOC, tests d'intrusion web, WAF et développement : projets, rapports et preuves.">
+<meta name="theme-color" content="#ff7712">
+<link rel="canonical" href="https://oscar0023.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Oscar Alidjinou, élève ingénieur en cybersécurité">
+<meta property="og:description" content="SOC, tests d'intrusion web et développement : projets, rapports et preuves.">
+<meta property="og:url" content="https://oscar0023.github.io/">
+<meta property="og:image" content="https://oscar0023.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top band">
+  <a class="brand" href="#accueil">Oscar Alidjinou</a>
+  <nav aria-label="Navigation principale">
+    <a href="#plateforme">Plateforme SOC</a>
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#competences">Compétences</a>
+    <a class="pill" href="#contact">Me contacter</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="hero band" id="accueil">
+  <div class="hero-text">
+    <h1>J’attaque pour comprendre. Je détecte pour protéger.</h1>
+    <p class="lead">Je suis Oscar Alidjinou, élève ingénieur en Sécurité IT et Confiance Numérique à l’ENSA Agadir. Je monte des plateformes de supervision, je teste des applications web en environnement autorisé et je rédige les rapports qui permettent de corriger.</p>
+    <p class="cta">
+      <a class="btn" href="#plateforme">Voir mon projet principal</a>
+      <a class="btn line" href="assets/CV_Oscar_Alidjinou.pdf">Télécharger mon CV (PDF)</a>
+    </p>
+  </div>
+  <img class="portrait" src="assets/img/portrait.webp" width="600" height="600" alt="Portrait d’Oscar Alidjinou, bras croisés, en veste sombre et chemise blanche">
+</section>
+
+<section class="facts band" aria-label="Chiffres clés">
+  <dl>
+    <div><dt>rapports d’analyse rédigés en 6 semaines de stage SOC</dt><dd>18</dd></div>
+    <div><dt>modules DVWA testés, puis étudiés dans leur code PHP</dt><dd>17</dd></div>
+    <div><dt>machines réunies dans mon laboratoire de supervision</dt><dd>5</dd></div>
+    <div><dt>rooms TryHackMe terminées pendant mon stage SOC</dt><dd>20+</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="plateforme">
+  <div class="head">
+    <h2>Une plateforme SOC, de l’attaque à l’alerte</h2>
+    <p>Stage chez Netalek Services, Agadir, juillet et août 2026, en binôme. Les alertes de sécurité étaient dispersées entre plusieurs outils : nous avons construit un laboratoire qui les centralise et une application Laravel qui les rend exploitables par un analyste.</p>
+  </div>
+
+  <figure class="shot">
+    <img src="assets/img/soc-dashboard.webp" width="1400" height="787" loading="lazy" alt="Tableau de bord de la plateforme SOC : 4 machines supervisées, 337 alertes du jour, courbe d’évolution et répartition par sévérité">
+    <figcaption>Le tableau de bord que nous avons développé. Les données viennent de l’API REST de Wazuh, dans le laboratoire.</figcaption>
+  </figure>
+
+  <div class="chain">
+    <div class="chain-top">
+      <h3>Choisissez une attaque et suivez sa détection</h3>
+      <div class="tabs" role="group" aria-label="Scénario d’attaque">
+        <button type="button" aria-pressed="true" data-k="sqli">Injection SQL</button>
+        <button type="button" aria-pressed="false" data-k="xss">XSS</button>
+        <button type="button" aria-pressed="false" data-k="ssh">Force brute SSH</button>
+      </div>
+    </div>
+    <ol id="steps" aria-live="polite">
+      <li><b>Attaque</b><strong>Requête piégée</strong><span>Depuis Kali Linux, une charge SQL est envoyée à OWASP Juice Shop.</span></li>
+      <li><b>Détection</b><strong>Règle 942100</strong><span>ModSecurity reconnaît l’injection grâce à libinjection.</span></li>
+      <li><b>Décision</b><strong>Règle 949110</strong><span>Le score d’anomalie dépasse le seuil de blocage.</span></li>
+      <li><b>Résultat</b><strong>HTTP 403</strong><span>La requête est bloquée avant d’atteindre l’application.</span></li>
+    </ol>
+    <p class="note">Résultats issus de mon rapport de stage, obtenus en laboratoire isolé.</p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Ce que nous avons mis en place</h3>
+      <ul>
+        <li>Wazuh : serveur, agents Linux et Windows, règles et décodeurs personnalisés</li>
+        <li>Suricata pour le trafic réseau, Sysmon pour le poste Windows</li>
+        <li>WAF Nginx, ModSecurity et OWASP Core Rule Set devant Juice Shop</li>
+        <li>Application Laravel : alertes, machines, incidents, rapports et rôles</li>
+        <li>Accès distant chiffré avec Tailscale, sans service exposé sur Internet</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ce que j’améliorerais</h3>
+      <ul>
+        <li>Corréler Wazuh, Suricata et ModSecurity pour reconstituer la chronologie d’une attaque</li>
+        <li>Bloquer temporairement une adresse IP grâce à Active Response</li>
+        <li>Réduire les faux positifs avec des règles adaptées au contexte</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="projets">
+  <div class="head">
+    <h2>Des projets que vous pouvez vérifier</h2>
+    <p>Chaque ligne mène au rapport, au code ou au site en ligne.</p>
+  </div>
+  <h3 class="group">Sécurité</h3>
+  <div class="rows">
+    <a href="https://github.com/oscar0023/nginx-naxsi-waf"><strong>WAF NGINX et NAXSI</strong><span>Pare-feu applicatif placé devant DVWA. Injection SQL, XSS, traversée de répertoires et RFI bloqués en test. Surcoût moyen mesuré : environ 3 ms par requête.</span><em>Rapport et documentation</em></a>
+    <a href="https://github.com/oscar0023/DVWA-Penetration-Testing"><strong>Test d’intrusion DVWA</strong><span>17 modules, de la force brute au contournement de CSP, avec exploitation, lecture du code PHP et correctifs. Démarche inspirée d’OWASP et du PTES.</span><em>Rapport PDF</em></a>
+    <a href="https://github.com/oscar0023/SOC-Analyst-InterShip"><strong>Carnet d’analyste SOC</strong><span>Six semaines de livrables : Splunk, phishing, chasse aux menaces et réponse aux incidents selon le NIST.</span><em>Livrables</em></a>
+    <a href="https://github.com/oscar0023/FUTURE_CS_01"><strong>Évaluation de vulnérabilités web</strong><span>13 constats classés par risque sur un site volontairement vulnérable, dont 4 élevés, avec les remédiations.</span><em>Rapport PDF</em></a>
+    <a href="https://github.com/oscar0023/FUTURE_CS_03"><strong>Analyse de risques d’une API</strong><span>Tests en boîte noire avec Postman, évalués selon l’OWASP API Security Top 10.</span><em>Rapport</em></a>
+    <a href="https://github.com/oscar0023/ffuf-lab"><strong>Laboratoire FFUF</strong><span>Découverte de contenu web : filtres, récursivité, requêtes POST et hôtes virtuels.</span><em>Rapport PDF</em></a>
+  </div>
+  <h3 class="group">Développement</h3>
+  <div class="rows">
+    <a href="https://ebitech.vercel.app"><strong>Site vitrine EBI Tech</strong><span>Site d’une entreprise togolaise d’électricité et de solaire, avec demande de devis par WhatsApp. HTML, CSS et JavaScript, sans framework.</span><em>Site en ligne</em></a>
+    <a href="https://stegano-app.onrender.com/"><strong>Stéganographie LSB</strong><span>Application Flask qui cache un message dans une image, puis le retrouve. Le premier chargement peut prendre une minute.</span><em>Démo en ligne</em></a>
+    <a href="https://github.com/oscar0023/Coco-Perla"><strong>Coco Perla</strong><span>Application Laravel de gestion des commandes d’un restaurant.</span><em>Code source</em></a>
+    <a href="https://github.com/oscar0023/MiniLang"><strong>MiniLang</strong><span>Petit langage écrit en Python : analyse lexicale, syntaxique et sémantique, puis interprétation.</span><em>Code source</em></a>
+    <a href="https://github.com/oscar0023/Smart-Wallet"><strong>Smart Wallet</strong><span>Application mobile de gestion de finances personnelles, en C#.</span><em>Code source</em></a>
+  </div>
+</section>
+
+<section class="band" id="parcours">
+  <div class="head"><h2>Parcours</h2></div>
+  <div class="path">
+    <article>
+      <p class="when">Oct. à nov. 2026</p>
+      <div><h3>Analyste SOC, stage à distance</h3><p class="org">Tech Biz Security</p>
+      <p>Déploiement de Splunk sur Ubuntu, recherches SPL, tableau de bord et alerte testée de bout en bout. Analyse de phishing, recherche d’indicateurs de compromission, étude du malware IcedID et d’une chaîne d’exploitation PDF à partir d’une capture réseau.</p></div>
+    </article>
+    <article>
+      <p class="when">Juil. à août 2026</p>
+      <div><h3>Cybersécurité et développement web, stage</h3><p class="org">Netalek Services, Agadir</p>
+      <p>Conception de la plateforme SOC présentée plus haut : Wazuh, Suricata, WAF, scénarios d’attaque et application Laravel.</p></div>
+    </article>
+    <article>
+      <p class="when">Févr. 2026</p>
+      <div><h3>Cybersécurité, stage à distance</h3><p class="org">Future Interns</p>
+      <p>Trois missions : évaluation de vulnérabilités web, analyse d’e-mails de phishing et sécurité d’une API.</p></div>
+    </article>
+    <article>
+      <p class="when">2025 à 2028</p>
+      <div><h3>Cycle ingénieur, Sécurité IT et Confiance Numérique</h3><p class="org">ENSA Agadir, 2<sup>e</sup> année en cours</p></div>
+    </article>
+    <article>
+      <p class="when">2022 à 2025</p>
+      <div><h3>Licence Sciences Mathématiques et Informatique</h3><p class="org">Université Ibn Zohr, Agadir</p></div>
+    </article>
+  </div>
+
+  <h3 class="group">Certifications et attestations</h3>
+  <ul class="certs">
+    <li><a href="https://www.credly.com/badges/25bf0126-df6c-45ea-8ae3-b5c6b4890c75">Ethical Hacker</a><span>Cisco, octobre 2025</span></li>
+    <li><a href="https://www.credly.com/badges/fc3ce8c7-5d8d-4979-9fa6-27a2362f744e">Introduction to Cybersecurity</a><span>Cisco, août 2025</span></li>
+    <li><a href="https://ude.my/UC-2cd9d672-82e9-4d52-8fa9-6aeea81f3340">Kali Linux for Ethical Hackers</a><span>Udemy, septembre 2026</span></li>
+    <li><a href="https://ude.my/UC-7b3968b9-ca08-46e5-8698-e2dc4bea0dc3">GRC and Data Privacy</a><span>Udemy, mars 2026</span></li>
+    <li><b>SOC Analyst Internship</b><span>TechBiz Security Academy, 2026</span></li>
+    <li><b>Cybersecurity Job Simulation</b><span>Mastercard, mars 2026</span></li>
+  </ul>
+</section>
+
+<section class="band grey" id="competences">
+  <div class="head"><h2>Ce que je peux vous apporter</h2></div>
+  <div class="skills">
+    <div><h3>Surveiller et détecter</h3><p>Centraliser les journaux, écrire des règles, trier les alertes et documenter un incident.</p><p class="tools">Wazuh, Splunk, Suricata, Sysmon, Wireshark, MITRE ATT&amp;CK</p></div>
+    <div><h3>Tester une application web</h3><p>Chercher les failles dans un périmètre autorisé, mesurer le risque et proposer des correctifs.</p><p class="tools">Burp Suite, OWASP ZAP, Nmap, sqlmap, FFUF, Metasploit, Postman</p></div>
+    <div><h3>Durcir et protéger</h3><p>Placer un WAF, filtrer le trafic, administrer Linux et segmenter un réseau.</p><p class="tools">ModSecurity, NAXSI, Nginx, Netfilter, Docker, VLAN, TCP/IP</p></div>
+    <div><h3>Développer</h3><p>Créer des sites et des applications web en gardant la sécurité en tête dès le départ.</p><p class="tools">PHP, Laravel, Python, Flask, JavaScript, Java, C, C++, MySQL, MongoDB</p></div>
+  </div>
+  <div class="aside">
+    <h3>Sensibiliser</h3>
+    <p>Avec ma série InstantCyber, j’explique les arnaques en ligne et la protection des données à plus de 3 000 abonnés sur LinkedIn. Je travaille en français et en anglais technique.</p>
+    <a class="btn line" href="https://www.linkedin.com/in/oscaralidjinou/">Lire mes publications</a>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <h2>Un stage, une mission, un projet ? Écrivez-moi.</h2>
+  <a class="mail" href="mailto:oa.alidjinou@gmail.com">oa.alidjinou@gmail.com</a>
+  <p class="cta">
+    <button class="btn" type="button" id="copy" hidden>Copier l’adresse</button>
+    <a class="btn line" href="https://www.linkedin.com/in/oscaralidjinou/">LinkedIn</a>
+    <a class="btn line" href="https://github.com/oscar0023">GitHub</a>
+    <a class="btn line" href="assets/CV_Oscar_Alidjinou.pdf">CV (PDF)</a>
+  </p>
+</section>
+</main>
+
+<footer class="band">
+  <p>© 2026 Oscar Alidjinou, Agadir, Maroc</p>
+  <p>Ce site ne dépose aucun cookie et ne charge aucun traceur.</p>
+</footer>
+<script src="assets/main.js"></script>
+</body>
+</html>
