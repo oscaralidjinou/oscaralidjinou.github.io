@@ -1,6 +1,6 @@
 # Portfolio d'Oscar Alidjinou
 
-Site statique (HTML, CSS, JavaScript), sans dépendance ni traceur : https://oscar0023.github.io/
+Site statique (HTML, CSS, JavaScript), sans dépendance ni traceur : https://oscaralidjinou.github.io/
 
 - `index.html` : contenu en français, `en/index.html` : contenu en anglais (à modifier ensemble)
 - `assets/theme.js` : mode sombre (par défaut) ou clair

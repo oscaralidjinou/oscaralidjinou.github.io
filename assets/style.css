@@ -42,15 +42,17 @@ nav .pill:hover{background:var(--fg);color:var(--bg)}
 .hero .cta{justify-content:center}
 .hero .btn:not(.line){background:var(--o);border-color:var(--o);color:var(--k)}
 .hero .btn:not(.line):hover,.hero .btn.line:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-.hero .role,.hero .lead,.hero .cta{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .role,.hero .lead,.hero .dispo,.hero .cta{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
 .hero .role{animation-delay:.16s}
 .hero .lead{animation-delay:.26s}
+.hero .dispo{animation-delay:.32s}
 .hero .cta{animation-delay:.38s}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
 .rv{opacity:0}
 .rv.on{opacity:1;animation:up .6s cubic-bezier(.2,.7,.2,1) both}
 .hero h1{font-size:clamp(36px,5.8vw,86px)}
 .tape{display:block}
+.dispo{width:fit-content;margin:22px auto 0;padding:9px 18px;border:2px solid var(--ob);border-radius:4px;font-weight:700;line-height:1.35;text-wrap:balance}
 .role{font-weight:700;font-size:clamp(18px,1.7vw,23px);line-height:1.35;margin-top:22px;text-wrap:balance}
 .lead{font-size:clamp(17px,1.45vw,20px);max-width:56ch;margin:12px auto 0;text-wrap:pretty}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
