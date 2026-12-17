@@ -50,3 +50,124 @@ if (navigator.clipboard) {
     setTimeout(() => { copy.textContent = "Copier l’adresse"; }, 2500);
   });
 }
+
+const CALME = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Rubrique en cours dans le menu
+const liens = new Map([...document.querySelectorAll("nav a")].map(a => [a.hash.slice(1), a]));
+const reperes = new IntersectionObserver(entrees => entrees.forEach(e => {
+  const lien = liens.get(e.target.id);
+  if (!lien) return;
+  if (e.isIntersecting) lien.setAttribute("aria-current", "true");
+  else lien.removeAttribute("aria-current");
+}), { rootMargin: "-45% 0px -54% 0px" });
+document.querySelectorAll("main > section[id]").forEach(s => reperes.observe(s));
+
+if (!CALME) {
+  // Apparition au défilement : seuls les éléments encore hors de l'écran sont masqués.
+  const vue = new IntersectionObserver(entrees => {
+    entrees.filter(e => e.isIntersecting).forEach((e, i) => {
+      const el = e.target;
+      vue.unobserve(el);
+      el.style.animationDelay = `${Math.min(i, 5) * 80}ms`;
+      el.classList.add("on");
+      el.addEventListener("animationend", () => {
+        el.classList.remove("rv", "on");
+        el.style.animationDelay = "";
+      }, { once: true });
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".head, .shot, .chain-top, #steps li, .two > div, .group, .rows a, .path article, .certs li, .skills > div, .aside, .contact h2, .mail, .contact .cta").forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add("rv");
+    vue.observe(el);
+  });
+
+  // Compteurs des chiffres clés
+  const compteurs = new IntersectionObserver(entrees => entrees.forEach(e => {
+    if (!e.isIntersecting) return;
+    compteurs.unobserve(e.target);
+    const final = e.target.textContent, n = parseInt(final, 10), debut = performance.now();
+    const pas = t => {
+      const p = Math.min(Math.max(t - debut, 0) / 1000, 1);
+      e.target.textContent = p < 1 ? Math.round(n * (1 - (1 - p) ** 3)) : final;
+      if (p < 1) requestAnimationFrame(pas);
+    };
+    requestAnimationFrame(pas);
+  }), { threshold: .6 });
+  document.querySelectorAll(".facts dd").forEach(dd => compteurs.observe(dd));
+}
+
+// Accueil : des requêtes traversent un filtre, les attaques (orange) y sont arrêtées.
+const toile = document.getElementById("flux");
+const ctx = toile.getContext("2d");
+const COULOIRS = 5;
+let L = 0, H = 0, paquets = [], impacts = [], precedent = 0, attente = 0, visible = false, image = 0;
+
+const creer = x => ({
+  x, c: Math.floor(Math.random() * COULOIRS), v: 70 + Math.random() * 60,
+  t: 8 + Math.random() * 16, attaque: Math.random() < .3
+});
+const hauteur = c => (c + .5) * H / COULOIRS;
+
+function dessiner() {
+  const mur = L / 2;
+  ctx.clearRect(0, 0, L, H);
+  ctx.fillStyle = "#4a4440";
+  ctx.fillRect(mur - 1, 0, 2, H);
+  for (const p of paquets) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, p.x / 90, (L - p.x) / 90));
+    ctx.fillStyle = p.attaque ? "#ff7712" : "#8d857e";
+    ctx.fillRect(p.x - p.t, hauteur(p.c) - 1.5, p.t, 3);
+  }
+  for (const i of impacts) {
+    ctx.globalAlpha = i.vie;
+    ctx.fillStyle = "#ff7712";
+    const h = H / COULOIRS * (.5 + .5 * i.vie);
+    ctx.fillRect(mur - 2, hauteur(i.c) - h / 2, 4, h);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function animer(t) {
+  const dt = Math.min((t - precedent) / 1000, .05);
+  precedent = t;
+  attente -= dt;
+  if (attente <= 0) {
+    paquets.push(creer(0));
+    attente = 170 / Math.max(L, 320) * (.6 + Math.random() * .8);
+  }
+  paquets.forEach(p => { p.x += p.v * dt; });
+  paquets = paquets.filter(p => {
+    if (p.attaque && p.x >= L / 2) {
+      impacts.push({ c: p.c, vie: 1 });
+      return false;
+    }
+    return p.x < L + p.t;
+  });
+  impacts.forEach(i => { i.vie -= dt * 1.6; });
+  impacts = impacts.filter(i => i.vie > 0);
+  dessiner();
+  image = visible ? requestAnimationFrame(animer) : 0;
+}
+
+function dimensionner() {
+  const r = Math.min(devicePixelRatio || 1, 2);
+  L = toile.clientWidth;
+  H = toile.clientHeight;
+  toile.width = L * r;
+  toile.height = H * r;
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  paquets = Array.from({ length: Math.round(L / 28) }, () => creer(Math.random() * L))
+    .filter(p => !(p.attaque && p.x > L / 2));
+  dessiner();
+}
+
+new ResizeObserver(() => { if (toile.clientWidth !== L) dimensionner(); }).observe(toile);
+if (!CALME) new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting;
+  if (visible && !image) {
+    precedent = performance.now();
+    image = requestAnimationFrame(animer);
+  }
+}).observe(toile);
