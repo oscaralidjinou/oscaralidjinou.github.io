@@ -18,7 +18,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="alternate" hreflang="fr" href="https://oscar0023.github.io/">
+<link rel="alternate" hreflang="en" href="https://oscar0023.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://oscar0023.github.io/">
+<script src="assets/theme.js?v=5"></script>
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -30,21 +34,27 @@
     <a href="#projets">Projets</a>
     <a href="#parcours">Parcours</a>
     <a href="#competences">Compétences</a>
-    <a class="pill" href="#contact">Me contacter</a>
+    <a class="pill" href="#contact">Contact</a>
   </nav>
+  <div class="outils">
+    <a class="langue" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <button type="button" id="theme" aria-label="Passer en mode clair" hidden>
+      <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.100 7 17M17 7l2.1-2.1"/></svg>
+      <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
 </header>
 
 <main id="contenu">
 <section class="hero band" id="accueil">
   <div class="hero-text">
-    <h1><span>J’attaque pour comprendre.</span> <span>Je détecte pour protéger.</span></h1>
+    <h1><span class="tape">J’attaque pour comprendre.</span> <span class="tape">Je détecte pour protéger.</span></h1>
     <p class="lead">Je suis Oscar Alidjinou, élève ingénieur en Sécurité IT et Confiance Numérique à l’ENSA Agadir. Je monte des plateformes de supervision, je teste des applications web en environnement autorisé et je rédige les rapports qui permettent de corriger.</p>
     <p class="cta">
       <a class="btn" href="#plateforme">Voir mon projet principal</a>
       <a class="btn line" href="assets/CV_Oscar_Alidjinou.pdf">Télécharger mon CV (PDF)</a>
     </p>
   </div>
-  <canvas id="flux" aria-hidden="true"></canvas>
 </section>
 
 <section class="facts band" aria-label="Chiffres clés">
@@ -56,7 +66,7 @@
   </dl>
 </section>
 
-<section class="band" id="plateforme">
+<section class="band alt" id="plateforme">
   <div class="head">
     <h2>Une plateforme SOC, de l’attaque à l’alerte</h2>
     <p>Stage chez Netalek Services, Agadir, juillet et août 2026, en binôme. Les alertes de sécurité étaient dispersées entre plusieurs outils : nous avons construit un laboratoire qui les centralise et une application Laravel qui les rend exploitables par un analyste.</p>
@@ -107,7 +117,7 @@
   </div>
 </section>
 
-<section class="band dark" id="projets">
+<section class="band" id="projets">
   <div class="head">
     <h2>Des projets que vous pouvez vérifier</h2>
     <p>Chaque ligne mène au rapport, au code ou au site en ligne.</p>
@@ -132,7 +142,7 @@
   </div>
 </section>
 
-<section class="band" id="parcours">
+<section class="band alt" id="parcours">
   <div class="head"><h2>Parcours</h2></div>
   <div class="path">
     <article>
@@ -171,7 +181,7 @@
   </ul>
 </section>
 
-<section class="band grey" id="competences">
+<section class="band" id="competences">
   <div class="head"><h2>Ce que je peux vous apporter</h2></div>
   <div class="skills">
     <div><h3>Surveiller et détecter</h3><p>Centraliser les journaux, écrire des règles, trier les alertes et documenter un incident.</p><p class="tools">Wazuh, Splunk, Suricata, Sysmon, Wireshark, MITRE ATT&amp;CK</p></div>
@@ -202,6 +212,6 @@
   <p>© 2026 Oscar Alidjinou, Agadir, Maroc</p>
   <p>Ce site ne dépose aucun cookie et ne charge aucun traceur.</p>
 </footer>
-<script src="assets/main.js?v=4"></script>
+<script src="assets/main.js?v=5"></script>
 </body>
 </html>

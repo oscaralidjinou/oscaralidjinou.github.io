@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Oscar Alidjinou, cybersecurity engineering student</title>
+<meta name="description" content="Portfolio of Oscar Alidjinou, engineering student in IT Security and Digital Trust at ENSA Agadir. SOC, web penetration testing, WAF and development: projects, reports and evidence.">
+<meta name="theme-color" content="#141110">
+<link rel="canonical" href="https://oscar0023.github.io/en/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Oscar Alidjinou, cybersecurity engineering student">
+<meta property="og:description" content="SOC, web penetration testing and development: projects, reports and evidence.">
+<meta property="og:url" content="https://oscar0023.github.io/en/">
+<meta property="og:image" content="https://oscar0023.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="fr" href="https://oscar0023.github.io/">
+<link rel="alternate" hreflang="en" href="https://oscar0023.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://oscar0023.github.io/">
+<script src="../assets/theme.js?v=5"></script>
+<link rel="stylesheet" href="../assets/style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+
+<header class="top band">
+  <a class="brand" href="#accueil">Oscar Alidjinou</a>
+  <nav aria-label="Main navigation">
+    <a href="#plateforme">SOC platform</a>
+    <a href="#projets">Projects</a>
+    <a href="#parcours">Background</a>
+    <a href="#competences">Skills</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
+  <div class="outils">
+    <a class="langue" href="../" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+    <button type="button" id="theme" aria-label="Switch to light mode" hidden>
+      <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="hero band" id="accueil">
+  <div class="hero-text">
+    <h1><span class="tape">I attack to understand.</span> <span class="tape">I detect to protect.</span></h1>
+    <p class="lead">I’m Oscar Alidjinou, an engineering student in IT Security and Digital Trust at ENSA Agadir. I build monitoring platforms, test web applications in authorised environments and write the reports that help fix them.</p>
+    <p class="cta">
+      <a class="btn" href="#plateforme">See my main project</a>
+      <a class="btn line" href="../assets/CV_Oscar_Alidjinou.pdf">Download my CV (PDF, in French)</a>
+    </p>
+  </div>
+</section>
+
+<section class="facts band" aria-label="Key figures">
+  <dl>
+    <div><dt>analysis reports written during a 6-week SOC internship</dt><dd>18</dd></div>
+    <div><dt>DVWA modules tested, then studied in their PHP code</dt><dd>17</dd></div>
+    <div><dt>machines connected in my monitoring lab</dt><dd>5</dd></div>
+    <div><dt>TryHackMe rooms completed during my SOC internship</dt><dd>20+</dd></div>
+  </dl>
+</section>
+
+<section class="band alt" id="plateforme">
+  <div class="head">
+    <h2>A SOC platform, from attack to alert</h2>
+    <p>Internship at Netalek Services, Agadir, July and August 2026, in a team of two. Security alerts were scattered across several tools: we built a lab that centralises them and a Laravel application that makes them usable by an analyst.</p>
+  </div>
+
+  <figure class="shot">
+    <img src="../assets/img/soc-alertes.webp" width="1400" height="788" loading="lazy" alt="Alerts screen of the SOC platform, in French: 340 alerts, including 1 critical and 8 high, with their level, machine and date">
+    <figcaption>The alerts screen we developed (interface in French). The data comes from the Wazuh REST API, in the lab.</figcaption>
+  </figure>
+
+  <div class="chain">
+    <div class="chain-top">
+      <h3>Choose an attack and follow its detection</h3>
+      <div class="tabs" role="group" aria-label="Attack scenario">
+        <button type="button" aria-pressed="true" data-k="sqli">SQL injection</button>
+        <button type="button" aria-pressed="false" data-k="xss">XSS</button>
+        <button type="button" aria-pressed="false" data-k="ssh">SSH brute force</button>
+      </div>
+    </div>
+    <ol id="steps" aria-live="polite">
+      <li><b>Attack</b><strong>Crafted request</strong><span>An SQL payload is sent to OWASP Juice Shop from Kali Linux.</span></li>
+      <li><b>Detection</b><strong>Rule 942100</strong><span>ModSecurity recognises the injection with libinjection.</span></li>
+      <li><b>Decision</b><strong>Rule 949110</strong><span>The anomaly score exceeds the blocking threshold.</span></li>
+      <li><b>Result</b><strong>HTTP 403</strong><span>The request is blocked before it reaches the application.</span></li>
+    </ol>
+    <p class="note">Results from my internship report, obtained in an isolated lab.</p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>What we set up</h3>
+      <ul>
+        <li>Wazuh: server, Linux and Windows agents, custom rules and decoders</li>
+        <li>Suricata for network traffic, Sysmon for the Windows machine</li>
+        <li>Nginx WAF, ModSecurity and the OWASP Core Rule Set in front of Juice Shop</li>
+        <li>Laravel application: alerts, machines, incidents, reports and roles</li>
+        <li>Encrypted remote access with Tailscale, with no service exposed to the Internet</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What I would improve</h3>
+      <ul>
+        <li>Correlate Wazuh, Suricata and ModSecurity to rebuild the timeline of an attack</li>
+        <li>Temporarily block an IP address with Active Response</li>
+        <li>Reduce false positives with rules adapted to the context</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projets">
+  <div class="head">
+    <h2>Projects you can check for yourself</h2>
+    <p>Each row leads to the report, the code or the live site.</p>
+  </div>
+  <h3 class="group">Security</h3>
+  <div class="rows">
+    <a href="https://github.com/oscar0023/nginx-naxsi-waf"><strong>NGINX and NAXSI WAF</strong><span>Web application firewall placed in front of DVWA. SQL injection, XSS, directory traversal and RFI blocked in testing. Average overhead measured: about 3 ms per request.</span><em>Report and documentation</em></a>
+    <a href="https://github.com/oscar0023/DVWA-Penetration-Testing"><strong>DVWA penetration test</strong><span>17 modules, from brute force to CSP bypass, with exploitation, PHP code review and fixes. Approach inspired by OWASP and the PTES.</span><em>PDF report</em></a>
+    <a href="https://github.com/oscar0023/SOC-Analyst-InterShip"><strong>SOC analyst logbook</strong><span>Six weeks of deliverables: Splunk, phishing, threat hunting and incident response based on NIST.</span><em>Deliverables</em></a>
+    <a href="https://github.com/oscar0023/FUTURE_CS_01"><strong>Web vulnerability assessment</strong><span>13 findings ranked by risk on a deliberately vulnerable site, 4 of them high, with remediation steps.</span><em>PDF report</em></a>
+    <a href="https://github.com/oscar0023/FUTURE_CS_03"><strong>API risk analysis</strong><span>Black-box tests with Postman, assessed against the OWASP API Security Top 10.</span><em>Report</em></a>
+    <a href="https://github.com/oscar0023/ffuf-lab"><strong>FFUF lab</strong><span>Web content discovery: filters, recursion, POST requests and virtual hosts.</span><em>PDF report</em></a>
+  </div>
+  <h3 class="group">Development</h3>
+  <div class="rows">
+    <a href="../mcms/"><strong>MCMS</strong><span>Medical centre management application: patients, doctors, appointments, consultations, reports. Java Spring Boot microservices and React interface. The demo shows the interface only, in French, with fictitious data.</span><em>Live demo</em></a>
+    <a href="https://ebitech.vercel.app"><strong>EBI Tech website</strong><span>Website of a Togolese electrical and solar company, with quote requests through WhatsApp. HTML, CSS and JavaScript, no framework.</span><em>Live site</em></a>
+    <a href="https://stegano-app.onrender.com/"><strong>LSB steganography</strong><span>Flask application that hides a message in an image, then recovers it. The first load can take a minute.</span><em>Live demo</em></a>
+    <a href="https://github.com/oscar0023/Coco-Perla"><strong>Coco Perla</strong><span>Laravel application for managing a restaurant’s orders.</span><em>Source code</em></a>
+    <a href="https://github.com/oscar0023/MiniLang"><strong>MiniLang</strong><span>Small language written in Python: lexical, syntactic and semantic analysis, then interpretation.</span><em>Source code</em></a>
+    <a href="https://github.com/oscar0023/Smart-Wallet"><strong>Smart Wallet</strong><span>Mobile personal finance application, in C#.</span><em>Source code</em></a>
+  </div>
+</section>
+
+<section class="band alt" id="parcours">
+  <div class="head"><h2>Background</h2></div>
+  <div class="path">
+    <article>
+      <p class="when">Oct. to Nov. 2026</p>
+      <div><h3>SOC analyst, remote internship</h3><p class="org">Tech Biz Security</p>
+      <p>Splunk deployed on Ubuntu, SPL searches, a dashboard and an alert tested end to end. Phishing analysis, search for indicators of compromise, study of the IcedID malware and of a PDF exploit chain from a network capture.</p></div>
+    </article>
+    <article>
+      <p class="when">July to Aug. 2026</p>
+      <div><h3>Cybersecurity and web development, internship</h3><p class="org">Netalek Services, Agadir</p>
+      <p>Design of the SOC platform presented above: Wazuh, Suricata, WAF, attack scenarios and Laravel application.</p></div>
+    </article>
+    <article>
+      <p class="when">Feb. 2026</p>
+      <div><h3>Cybersecurity, remote internship</h3><p class="org">Future Interns</p>
+      <p>Three assignments: web vulnerability assessment, phishing email analysis and API security.</p></div>
+    </article>
+    <article>
+      <p class="when">2025 to 2028</p>
+      <div><h3>Engineering degree, IT Security and Digital Trust</h3><p class="org">ENSA Agadir, currently in 2nd year</p></div>
+    </article>
+    <article>
+      <p class="when">2022 to 2025</p>
+      <div><h3>Bachelor’s degree in Mathematics and Computer Science</h3><p class="org">Ibn Zohr University, Agadir</p></div>
+    </article>
+  </div>
+
+  <h3 class="group">Certifications and certificates</h3>
+  <ul class="certs">
+    <li><a href="https://www.credly.com/badges/25bf0126-df6c-45ea-8ae3-b5c6b4890c75">Ethical Hacker</a><span>Cisco, October 2025</span></li>
+    <li><a href="https://www.credly.com/badges/fc3ce8c7-5d8d-4979-9fa6-27a2362f744e">Introduction to Cybersecurity</a><span>Cisco, August 2025</span></li>
+    <li><a href="https://ude.my/UC-2cd9d672-82e9-4d52-8fa9-6aeea81f3340">Kali Linux for Ethical Hackers</a><span>Udemy, September 2026</span></li>
+    <li><a href="https://ude.my/UC-7b3968b9-ca08-46e5-8698-e2dc4bea0dc3">GRC and Data Privacy</a><span>Udemy, March 2026</span></li>
+    <li><b>SOC Analyst Internship</b><span>TechBiz Security Academy, 2026</span></li>
+    <li><b>Cybersecurity Job Simulation</b><span>Mastercard, March 2026</span></li>
+  </ul>
+</section>
+
+<section class="band" id="competences">
+  <div class="head"><h2>What I can bring you</h2></div>
+  <div class="skills">
+    <div><h3>Monitor and detect</h3><p>Centralise logs, write rules, triage alerts and document an incident.</p><p class="tools">Wazuh, Splunk, Suricata, Sysmon, Wireshark, MITRE ATT&amp;CK</p></div>
+    <div><h3>Test a web application</h3><p>Look for flaws within an authorised scope, measure the risk and propose fixes.</p><p class="tools">Burp Suite, OWASP ZAP, Nmap, sqlmap, FFUF, Metasploit, Postman</p></div>
+    <div><h3>Harden and protect</h3><p>Deploy a WAF, filter traffic, administer Linux and segment a network.</p><p class="tools">ModSecurity, NAXSI, Nginx, Netfilter, Docker, VLAN, TCP/IP</p></div>
+    <div><h3>Develop</h3><p>Build websites and web applications with security in mind from the start.</p><p class="tools">PHP, Laravel, Java, Spring Boot, Python, Flask, JavaScript, React, C, C++, MySQL, MongoDB</p></div>
+  </div>
+  <div class="aside">
+    <h3>Raise awareness</h3>
+    <p>With my InstantCyber series, I explain online scams and data protection to more than 3,000 LinkedIn followers. I work in French and in technical English.</p>
+    <a class="btn line" href="https://www.linkedin.com/in/oscaralidjinou/">Read my posts</a>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <h2>An internship, an assignment, a project? Write to me.</h2>
+  <a class="mail" href="mailto:oa.alidjinou@gmail.com">oa.alidjinou@gmail.com</a>
+  <p class="cta">
+    <button class="btn" type="button" id="copy" hidden>Copy address</button>
+    <a class="btn line" href="https://www.linkedin.com/in/oscaralidjinou/">LinkedIn</a>
+    <a class="btn line" href="https://github.com/oscar0023">GitHub</a>
+    <a class="btn line" href="../assets/CV_Oscar_Alidjinou.pdf">CV (PDF, in French)</a>
+  </p>
+</section>
+</main>
+
+<footer class="band">
+  <p>© 2026 Oscar Alidjinou, Agadir, Morocco</p>
+  <p>This site sets no cookies and loads no trackers.</p>
+</footer>
+<script src="../assets/main.js?v=5"></script>
+</body>
+</html>

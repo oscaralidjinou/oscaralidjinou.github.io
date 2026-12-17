@@ -1,5 +1,26 @@
 // Résultats issus du rapport de stage (laboratoire isolé, 2026).
-const SCENARIOS = {
+const EN = document.documentElement.lang === "en";
+
+const SCENARIOS = EN ? {
+  sqli: [
+    ["Attack", "Crafted request", "An SQL payload is sent to OWASP Juice Shop from Kali Linux."],
+    ["Detection", "Rule 942100", "ModSecurity recognises the injection with libinjection."],
+    ["Decision", "Rule 949110", "The anomaly score exceeds the blocking threshold."],
+    ["Result", "HTTP 403", "The request is blocked before it reaches the application."]
+  ],
+  xss: [
+    ["Attack", "Injected script", "An HTML payload is placed in the Juice Shop search parameter."],
+    ["Detection", "Rule 941160", "ModSecurity spots an HTML injection and tags it “attack-xss”."],
+    ["Decision", "Anomaly score", "The request’s total score exceeds the allowed threshold."],
+    ["Result", "Request blocked", "The event stays in the audit log, ready for analysis."]
+  ],
+  ssh: [
+    ["Attack", "Passwords tried", "Failed SSH logins target an Ubuntu machine from Kali Linux."],
+    ["Detection", "Level 5", "Wazuh reports each failure: “sshd: authentication failed”."],
+    ["Decision", "Level 10", "Repeated failures trigger a more severe alert."],
+    ["Result", "MITRE T1110", "Wazuh identifies a brute force attack and the alert appears in the application."]
+  ]
+} : {
   sqli: [
     ["Attaque", "Requête piégée", "Depuis Kali Linux, une charge SQL est envoyée à OWASP Juice Shop."],
     ["Détection", "Règle 942100", "ModSecurity reconnaît l’injection grâce à libinjection."],
@@ -43,11 +64,11 @@ if (navigator.clipboard) {
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText("oa.alidjinou@gmail.com");
-      copy.textContent = "Adresse copiée";
+      copy.textContent = EN ? "Address copied" : "Adresse copiée";
     } catch {
-      copy.textContent = "Copie impossible";
+      copy.textContent = EN ? "Copy failed" : "Copie impossible";
     }
-    setTimeout(() => { copy.textContent = "Copier l’adresse"; }, 2500);
+    setTimeout(() => { copy.textContent = EN ? "Copy address" : "Copier l’adresse"; }, 2500);
   });
 }
 
@@ -98,76 +119,67 @@ if (!CALME) {
   document.querySelectorAll(".facts dd").forEach(dd => compteurs.observe(dd));
 }
 
-// Accueil : des requêtes traversent un filtre, les attaques (orange) y sont arrêtées.
-const toile = document.getElementById("flux");
-const ctx = toile.getContext("2d");
-const COULOIRS = 5;
-let L = 0, H = 0, paquets = [], impacts = [], precedent = 0, attente = 0, visible = false, image = 0;
-
-const creer = x => ({
-  x, c: Math.floor(Math.random() * COULOIRS), v: 70 + Math.random() * 60,
-  t: 8 + Math.random() * 16, attaque: Math.random() < .3
+// Mode sombre ou clair
+const bouton = document.getElementById("theme");
+function appliquer(theme) {
+  document.documentElement.dataset.theme = theme;
+  const sombre = theme === "dark";
+  bouton.setAttribute("aria-label", EN
+    ? `Switch to ${sombre ? "light" : "dark"} mode`
+    : `Passer en mode ${sombre ? "clair" : "sombre"}`);
+  document.querySelector("meta[name=theme-color]").content = sombre ? "#141110" : "#ffffff";
+}
+appliquer(document.documentElement.dataset.theme || "dark");
+bouton.hidden = false;
+bouton.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  appliquer(theme);
+  try { localStorage.setItem("theme", theme); } catch { /* stockage indisponible */ }
 });
-const hauteur = c => (c + .5) * H / COULOIRS;
 
-function dessiner() {
-  const mur = L / 2;
-  ctx.clearRect(0, 0, L, H);
-  ctx.fillStyle = "#4a4440";
-  ctx.fillRect(mur - 1, 0, 2, H);
-  for (const p of paquets) {
-    ctx.globalAlpha = Math.max(0, Math.min(1, p.x / 90, (L - p.x) / 90));
-    ctx.fillStyle = p.attaque ? "#ff7712" : "#8d857e";
-    ctx.fillRect(p.x - p.t, hauteur(p.c) - 1.5, p.t, 3);
-  }
-  for (const i of impacts) {
-    ctx.globalAlpha = i.vie;
-    ctx.fillStyle = "#ff7712";
-    const h = H / COULOIRS * (.5 + .5 * i.vie);
-    ctx.fillRect(mur - 2, hauteur(i.c) - h / 2, 4, h);
-  }
-  ctx.globalAlpha = 1;
-}
+// Changer de langue sans perdre la rubrique en cours de lecture
+document.querySelector(".langue").addEventListener("click", e => {
+  const lien = document.querySelector("nav a[aria-current]");
+  if (lien) e.currentTarget.hash = lien.hash;
+});
 
-function animer(t) {
-  const dt = Math.min((t - precedent) / 1000, .05);
-  precedent = t;
-  attente -= dt;
-  if (attente <= 0) {
-    paquets.push(creer(0));
-    attente = 170 / Math.max(L, 320) * (.6 + Math.random() * .8);
-  }
-  paquets.forEach(p => { p.x += p.v * dt; });
-  paquets = paquets.filter(p => {
-    if (p.attaque && p.x >= L / 2) {
-      impacts.push({ c: p.c, vie: 1 });
-      return false;
-    }
-    return p.x < L + p.t;
+// Titre qui s'écrit. Le texte masqué garde sa place : rien ne bouge autour.
+if (!CALME) {
+  const lignes = [...document.querySelectorAll(".tape")].map(el => ({ el, texte: el.textContent }));
+  const titre = document.querySelector(".hero h1");
+  titre.setAttribute("aria-label", lignes.map(l => l.texte).join(" "));
+  const curseur = document.createElement("i");
+  curseur.className = "curseur";
+  lignes.forEach(l => {
+    l.vu = document.createElement("span");
+    l.reste = document.createElement("span");
+    l.reste.className = "cache";
+    l.reste.textContent = l.texte;
+    l.el.replaceChildren(l.vu, l.reste);
+    l.el.setAttribute("aria-hidden", "true");
+    l.el.classList.add("pret");
   });
-  impacts.forEach(i => { i.vie -= dt * 1.6; });
-  impacts = impacts.filter(i => i.vie > 0);
-  dessiner();
-  image = visible ? requestAnimationFrame(animer) : 0;
+  const RYTHME = 48, PAUSE = 450;
+  const debut = performance.now() + 250;
+  const ecrire = t => {
+    let temps = t - debut, fini = true;
+    for (const l of lignes) {
+      const n = Math.max(0, Math.min(l.texte.length, Math.floor(temps / RYTHME)));
+      if (l.vu.textContent.length !== n) {
+        l.vu.textContent = l.texte.slice(0, n);
+        l.reste.textContent = l.texte.slice(n);
+      }
+      if (n > 0 || l === lignes[0]) {
+        if (l.vu.nextSibling !== curseur) l.vu.after(curseur);
+      }
+      if (n < l.texte.length) { fini = false; break; }
+      temps -= l.texte.length * RYTHME + PAUSE;
+    }
+    if (!fini) return requestAnimationFrame(ecrire);
+    setTimeout(() => {
+      lignes.forEach(l => { l.el.textContent = l.texte; l.el.removeAttribute("aria-hidden"); });
+      titre.removeAttribute("aria-label");
+    }, 2700);
+  };
+  requestAnimationFrame(ecrire);
 }
-
-function dimensionner() {
-  const r = Math.min(devicePixelRatio || 1, 2);
-  L = toile.clientWidth;
-  H = toile.clientHeight;
-  toile.width = L * r;
-  toile.height = H * r;
-  ctx.setTransform(r, 0, 0, r, 0, 0);
-  paquets = Array.from({ length: Math.round(L / 28) }, () => creer(Math.random() * L))
-    .filter(p => !(p.attaque && p.x > L / 2));
-  dessiner();
-}
-
-new ResizeObserver(() => { if (toile.clientWidth !== L) dimensionner(); }).observe(toile);
-if (!CALME) new IntersectionObserver(([e]) => {
-  visible = e.isIntersecting;
-  if (visible && !image) {
-    precedent = performance.now();
-    image = requestAnimationFrame(animer);
-  }
-}).observe(toile);
