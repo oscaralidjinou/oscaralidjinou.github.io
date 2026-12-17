@@ -14,22 +14,27 @@
 <meta property="og:title" content="Oscar Alidjinou, élève ingénieur en cybersécurité">
 <meta property="og:description" content="SOC, tests d'intrusion web et développement : projets, rapports et preuves.">
 <meta property="og:url" content="https://oscar0023.github.io/">
-<meta property="og:image" content="https://oscar0023.github.io/assets/img/og.png">
+<meta property="og:image" content="https://oscar0023.github.io/assets/img/partage-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oscar Alidjinou, élève ingénieur en cybersécurité : SOC, pentest web, développement">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="fr" href="https://oscar0023.github.io/">
 <link rel="alternate" hreflang="en" href="https://oscar0023.github.io/en/">
 <link rel="alternate" hreflang="x-default" href="https://oscar0023.github.io/">
-<script src="assets/theme.js?v=5"></script>
-<link rel="stylesheet" href="assets/style.css?v=5">
+<script src="assets/theme.js?v=6"></script>
+<link rel="stylesheet" href="assets/style.css?v=6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://oscar0023.github.io/", "inLanguage": "fr", "mainEntity": {"@type": "Person", "name": "Oscar Alidjinou", "url": "https://oscar0023.github.io/", "jobTitle": "Élève ingénieur en cybersécurité", "affiliation": {"@type": "CollegeOrUniversity", "name": "ENSA Agadir"}, "sameAs": ["https://www.linkedin.com/in/oscaralidjinou/", "https://github.com/oscar0023"], "knowsAbout": ["SOC", "Wazuh", "Splunk", "OWASP", "WAF", "Laravel"]}}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="top band">
   <a class="brand" href="#accueil">Oscar Alidjinou</a>
-  <nav aria-label="Navigation principale">
+  <nav id="nav" aria-label="Navigation principale">
     <a href="#plateforme">Plateforme SOC</a>
     <a href="#projets">Projets</a>
     <a href="#parcours">Parcours</a>
@@ -37,11 +42,12 @@
     <a class="pill" href="#contact">Contact</a>
   </nav>
   <div class="outils">
-    <a class="langue" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="langue" href="en/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
     <button type="button" id="theme" aria-label="Passer en mode clair" hidden>
       <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.100 7 17M17 7l2.1-2.1"/></svg>
       <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     </button>
+    <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ouvrir" d="M4 7h16M4 12h16M4 17h16"/><path class="fermer" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
 
@@ -49,7 +55,8 @@
 <section class="hero band" id="accueil">
   <div class="hero-text">
     <h1><span class="tape">J’attaque pour comprendre.</span> <span class="tape">Je détecte pour protéger.</span></h1>
-    <p class="lead">Je suis Oscar Alidjinou, élève ingénieur en Sécurité IT et Confiance Numérique à l’ENSA Agadir. Je monte des plateformes de supervision, je teste des applications web en environnement autorisé et je rédige les rapports qui permettent de corriger.</p>
+    <p class="role">Élève ingénieur en cybersécurité à l’ENSA Agadir : SOC, pentest web et développement</p>
+    <p class="lead">Je suis Oscar Alidjinou. Je monte des plateformes de supervision, je teste des applications web en environnement autorisé et je rédige les rapports qui permettent de corriger.</p>
     <p class="cta">
       <a class="btn" href="#plateforme">Voir mon projet principal</a>
       <a class="btn line" href="mailto:oa.alidjinou@gmail.com?subject=Demande%20de%20CV">Demander mon CV</a>
@@ -73,7 +80,7 @@
   </div>
 
   <figure class="shot">
-    <img src="assets/img/soc-alertes.webp" width="1400" height="788" loading="lazy" alt="Écran des alertes de la plateforme SOC : 340 alertes, dont 1 critique et 8 élevées, avec leur niveau, leur machine et leur date">
+    <a href="assets/img/soc-alertes.webp"><img src="assets/img/soc-alertes.webp" width="1400" height="788" loading="lazy" alt="Écran des alertes de la plateforme SOC : 340 alertes, dont 1 critique et 8 élevées, avec leur niveau, leur machine et leur date. Ouvrir en grand"></a>
     <figcaption>L’écran des alertes que nous avons développé. Les données viennent de l’API REST de Wazuh, dans le laboratoire.</figcaption>
   </figure>
 
@@ -212,6 +219,6 @@
   <p>© 2026 Oscar Alidjinou, Agadir, Maroc</p>
   <p>Ce site ne dépose aucun cookie et ne charge aucun traceur.</p>
 </footer>
-<script src="assets/main.js?v=5"></script>
+<script src="assets/main.js?v=6"></script>
 </body>
 </html>

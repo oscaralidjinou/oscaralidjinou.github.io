@@ -183,3 +183,17 @@ if (!CALME) {
   };
   requestAnimationFrame(ecrire);
 }
+
+// Menu sur petit écran
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+function basculer(ouvert) {
+  nav.classList.toggle("ouvert", ouvert);
+  menu.setAttribute("aria-expanded", String(ouvert));
+}
+menu.addEventListener("click", () => basculer(menu.getAttribute("aria-expanded") !== "true"));
+nav.addEventListener("click", e => { if (e.target.closest("a")) basculer(false); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && nav.classList.contains("ouvert")) { basculer(false); menu.focus(); }
+});
+document.addEventListener("click", e => { if (!e.target.closest(".top")) basculer(false); });
